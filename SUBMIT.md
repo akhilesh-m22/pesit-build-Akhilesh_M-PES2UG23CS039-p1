@@ -11,12 +11,14 @@ Run `python -m streamlit run app.py` from the repository folder. Open **http://l
 
 # One thing the AI got wrong and how I caught it
 
-The first draft counted each CSV row as a separate shipment. I compared repeated `shipment_id` values in the file and changed the dashboard to group the history by shipment, count its attempts, and use its latest record.
+The first draft counted each CSV row as a separate shipment. I compared repeated `shipment_id` values in the file and changed the dashboard to group the history by shipment, count its attempts, and use its latest record. 
+The AI initially counted three total attempts instead of allowing three retries after the initial attempt. I corrected the limit so shipments are returned to the seller after the third retry.
+
 
 # One bug I hit and how I fixed it
 
-The first wide interactive table pushed the reason column off the visible area. I switched to a static table so the action and reason are shown together for every shipment.
+Initially, the dashboard showed only the latest attempt’s hub. After checking shipment histories, I changed the dashboard to list all hubs each shipment visited and include it in the filter for each hub.
 
 # What I would do with more time
 
-Add an editable disposition workflow so operations can record a corrected address, a scheduled retry, or a support handoff, then retain that decision history.
+Add filters for shipment ID, next action, and latest outcome so the operations team can quickly find specific parcels and prioritize work.
