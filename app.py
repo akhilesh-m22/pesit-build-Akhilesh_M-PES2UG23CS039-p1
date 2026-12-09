@@ -26,11 +26,11 @@ def decide(row):
         return "Escalate to support", "Damaged parcel requires support."
     if outcome == "REFUSED":
         return "Return to seller", "Customer refused the parcel."
-    if attempts > MAX_RETRIES + 1:
-        return "Escalate to support", f"Retry limit reached ({attempts} attempts; maximum {MAX_RETRIES})."
+    if attempts >= MAX_RETRIES + 1:
+        return "Return to seller", f"Retry limit reached ({attempts - 1} retries; maximum {MAX_RETRIES})."
     if outcome in {"CUSTOMER_UNREACHABLE", "ADDRESS_ISSUE"}:
         reason = "Customer was unreachable." if outcome == "CUSTOMER_UNREACHABLE" else "Address needs correction or confirmation."
-        return "Retry tomorrow", f"{reason} Retry {attempts} of {MAX_RETRIES}."
+        return "Retry tomorrow", f"{reason} Retry {attempts - 1} of {MAX_RETRIES}."
     return "Escalate to support", f"Unrecognized outcome '{row['outcome']}' needs manual review."
 
 
@@ -100,7 +100,7 @@ with st.expander("How decisions are made"):
     st.markdown(
         "- Damaged parcels go to support.\n"
         "- Refused parcels go back to the seller.\n"
-        "- Customer unreachable and address issue are retried through the third attempt.\n"
-        "- A fourth or later nonterminal attempt goes to support.\n"
+        "- Customer unreachable and address issue are retried until three retries have been used.\n"
+        "- After three retries, a nonterminal shipment is returned to the seller.\n"
         "- Delivered shipments are omitted from the action list. Other outcome types are sent to support for manual review."
     )
