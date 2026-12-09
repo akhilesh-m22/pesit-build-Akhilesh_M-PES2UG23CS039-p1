@@ -15,7 +15,7 @@ The first draft counted each CSV row as a separate shipment. I compared repeated
 
 # One bug I hit and how I fixed it
 
-One row has a blank hub, and filtering directly on the raw hub field would make that shipment hard to find. I filled blank hub values with “Unknown hub” before building the filter and table.
+The first wide interactive table pushed the reason column off the visible area. I switched to a static table so the action and reason are shown together for every shipment.
 
 # What I would do with more time
 

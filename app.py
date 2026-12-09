@@ -94,7 +94,7 @@ else:
         "next_action": "Next action",
         "reason": "Reason",
     })
-    st.dataframe(table, use_container_width=True, hide_index=True)
+    st.table(table)
 
 with st.expander("How decisions are made"):
     st.markdown(
