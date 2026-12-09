@@ -70,7 +70,8 @@ except (OSError, pd.errors.ParserError, ValueError) as exc:
     st.stop()
 
 pending = decisions.loc[decisions["next_action"] != "Delivered"].copy()
-hubs = ["All hubs", *sorted(pending["hub"].dropna().unique().tolist())]
+hub_options = {hub for history in pending["hub_history"] for hub in history.split(" / ")}
+hubs = ["All hubs", *sorted(hub_options)]
 selected_hub = st.selectbox("Filter by hub", hubs)
 visible = pending if selected_hub == "All hubs" else pending.loc[pending["hub_history"].map(lambda hubs: selected_hub in hubs.split(" / "))]
 
