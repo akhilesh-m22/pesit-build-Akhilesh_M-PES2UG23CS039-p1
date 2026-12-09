@@ -49,8 +49,10 @@ def load_decisions(path):
     attempts["hub"] = attempts["hub"].fillna("").str.strip().replace("", "Unknown hub")
     attempts = attempts.sort_values(["attempted_at"], kind="stable")
     counts = attempts.groupby("shipment_id", dropna=False).size().rename("attempt_count")
+    hub_history = attempts.groupby("shipment_id", dropna=False)["hub"].agg(lambda hubs: " / ".join(dict.fromkeys(hubs))).rename("hub_history")
     latest = attempts.drop_duplicates("shipment_id", keep="last").copy()
-    latest = latest.join(counts, on="shipment_id")
+    latest = latest.join(counts, on="shipment_id").join(hub_history, on="shipment_id")
+    latest["hub"] = latest["hub_history"]
     decisions = latest.apply(decide, axis=1, result_type="expand")
     latest["next_action"] = decisions[0]
     latest["reason"] = decisions[1]
@@ -70,7 +72,7 @@ except (OSError, pd.errors.ParserError, ValueError) as exc:
 pending = decisions.loc[decisions["next_action"] != "Delivered"].copy()
 hubs = ["All hubs", *sorted(pending["hub"].dropna().unique().tolist())]
 selected_hub = st.selectbox("Filter by hub", hubs)
-visible = pending if selected_hub == "All hubs" else pending.loc[pending["hub"] == selected_hub]
+visible = pending if selected_hub == "All hubs" else pending.loc[pending["hub_history"].map(lambda hubs: selected_hub in hubs.split(" / "))]
 
 retry_count = int((visible["next_action"] == "Retry tomorrow").sum())
 return_count = int((visible["next_action"] == "Return to seller").sum())

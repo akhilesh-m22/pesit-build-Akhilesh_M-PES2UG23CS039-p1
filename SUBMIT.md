@@ -4,7 +4,7 @@ Run `python -m streamlit run app.py` from the repository folder. Open **http://l
 
 # Assumptions I made
 
-- A shipment's latest timestamped row determines its current status and hub; all its rows count toward the three-attempt limit.
+- A shipment's latest timestamped row determines its current status; all distinct hubs from its attempt history are shown together and count toward the three-attempt limit. Filtering by any listed hub includes the shipment.
 - Customer unreachable and address issue can be retried. The first attempt plus three retries are allowed; after three retries (four total recorded attempts), a nonterminal shipment is returned to the seller.
 - A delivered latest outcome is complete and hidden from the action list. Damaged and refused outcomes take precedence over the attempt limit.
 - Outcome capitalization and spaces are normalized. Unknown outcomes, including lost in transit, need support review; missing hubs appear as “Unknown hub”.
