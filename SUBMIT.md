@@ -5,7 +5,7 @@ Run `python -m streamlit run app.py` from the repository folder. Open **http://l
 # Assumptions I made
 
 - A shipment's latest timestamped row determines its current status and hub; all its rows count toward the three-attempt limit.
-- Customer unreachable and address issue can be retried. The third attempt may be retried; after more than three attempts, a nonterminal shipment escalates to support.
+- Customer unreachable and address issue can be retried. The first attempt plus three retries are allowed; after four recorded nonterminal attempts, the shipment escalates to support.
 - A delivered latest outcome is complete and hidden from the action list. Damaged and refused outcomes take precedence over the attempt limit.
 - Outcome capitalization and spaces are normalized. Unknown outcomes, including lost in transit, need support review; missing hubs appear as “Unknown hub”.
 

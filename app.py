@@ -26,7 +26,7 @@ def decide(row):
         return "Escalate to support", "Damaged parcel requires support."
     if outcome == "REFUSED":
         return "Return to seller", "Customer refused the parcel."
-    if attempts > MAX_RETRIES:
+    if attempts > MAX_RETRIES + 1:
         return "Escalate to support", f"Retry limit reached ({attempts} attempts; maximum {MAX_RETRIES})."
     if outcome in {"CUSTOMER_UNREACHABLE", "ADDRESS_ISSUE"}:
         reason = "Customer was unreachable." if outcome == "CUSTOMER_UNREACHABLE" else "Address needs correction or confirmation."
